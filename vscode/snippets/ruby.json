@@ -12,8 +12,9 @@
 	// 	],
 	// 	"description": "Log output to console"
 	// }
-	"print to console":{
+	"print to console": {
 		"prefix": "pu",
-		
+		"body": ["puts $1"],
+		"description": "Print to console"
 	}
 }
