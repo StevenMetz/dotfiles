@@ -1,0 +1,5 @@
+# Shared settings, included from ~/.gitconfig. Identity stays out of this repo.
+[color]
+	ui = true
+[init]
+	defaultBranch = Main

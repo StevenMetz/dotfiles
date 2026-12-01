@@ -1,0 +1,69 @@
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME="robbyrussell" # overridden by the copy in custom/themes
+ENABLE_CORRECTION="true"
+HIST_STAMPS="mm/dd/yyyy"
+plugins=(git yarn zsh-autosuggestions)
+[ -f "$ZSH/oh-my-zsh.sh" ] && source "$ZSH/oh-my-zsh.sh"
+
+source "$HOME/.zprofile"
+
+# Git uses $EDITOR too
+if command -v code >/dev/null; then
+  export EDITOR='code --wait'
+else
+  export EDITOR='nvim'
+fi
+alias openzsh='${=EDITOR} ~/.zshrc'
+
+# Optional tools, only if present
+if [ -d "$HOME/Library/Android/sdk" ]; then
+  export ANDROID_HOME="$HOME/Library/Android/sdk"
+  export PATH="$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools"
+fi
+for dir in "$HOME/.antigravity/antigravity/bin" "$HOME/.antigravity-ide/antigravity-ide/bin" "$HOMEBREW_PREFIX/opt/postgresql@15/bin"; do
+  [ -d "$dir" ] && export PATH="$dir:$PATH"
+done
+unset dir
+op_sock="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+[ -S "$op_sock" ] && export SSH_AUTH_SOCK="$op_sock"
+unset op_sock
+
+command -v mise >/dev/null && eval "$(mise activate zsh)"
+
+# Zsh Color Configuration - Monokai Pro Inspired
+export CLICOLOR=1
+# Monokai Pro Color Palette
+# Primary colors:
+# - Purple: #AB9Fff (soft purple)
+# - Pink: #FF6188 (vivid pink)
+# - Green: #A9DC76 (bright green)
+# - Orange: #FC9867 (warm orange)
+# - Cyan: #78DCE8 (bright cyan)
+# - Yellow: #FFD866 (golden yellow)
+
+# LSCOLORS configuration for macOS
+export LSCOLORS=FxHxExDxCxegedabagacad
+
+# Comprehensive LS_COLORS for broader terminal support
+export LS_COLORS='di=38;5;141:ln=38;5;212:so=38;5;48:pi=38;5;214:ex=38;5;156:bd=38;5;214:cd=38;5;212:su=38;5;161:sg=38;5;48:tw=38;5;141:ow=38;5;214'
+
+# Zsh-specific color configuration
+autoload -U colors && colors
+zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS}
+# Color mapping breakdown:
+# di (directories): Soft Purple   #AB9Fff
+# ln (symlinks):    Pink          #FF6188
+# so (sockets):     Bright Cyan   #78DCE8
+# pi (pipes):       Orange        #FC9867
+# ex (executables): Bright Green  #A9DC76
+# bd (block dev):   Orange        #FC9867
+# cd (char dev):    Pink          #FF6188
+# su (setuid):      Bright Pink   #FF6188
+# sg (setgid):      Bright Cyan   #78DCE8
+# tw (sticky):      Soft Purple   #AB9Fff
+# ow (other write): Orange        #FC9867
+ZSH_AUTOSUGGESTION_FOREGROUND_DIR='grey'
+
+# Machine-specific settings and secrets; never committed
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
+true

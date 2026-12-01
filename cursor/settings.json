@@ -1,0 +1,106 @@
+{
+    "editor.tabSize": 2,
+    "files.autoSave": "onFocusChange",
+    "editor.formatOnSave": true,
+    "editor.wordWrap": "on",
+    "prettier.requireConfig": true,
+    "editor.parameterHints.enabled": false,
+    "explorer.openEditors.visible": 0,
+    "[javascript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[javascriptreact]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[typescript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[typescriptreact]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "workbench.colorTheme": "Night Owl",
+    "security.workspace.trust.untrustedFiles": "open",
+    "better-comments.tags": [
+        {
+            "tag": "!",
+            "color": "#FF2D00",
+            "strikethrough": false,
+            "underline": false,
+            "backgroundColor": "transparent",
+            "bold": false,
+            "italic": true
+        },
+        {
+            "tag": "?",
+            "color": "#3498DB",
+            "strikethrough": false,
+            "underline": false,
+            "backgroundColor": "transparent",
+            "bold": false,
+            "italic": false
+        },
+        {
+            "tag": "//",
+            "color": "#474747",
+            "strikethrough": true,
+            "underline": false,
+            "backgroundColor": "transparent",
+            "bold": false,
+            "italic": false
+        },
+        {
+            "tag": "todo",
+            "color": "#FF8C00",
+            "strikethrough": false,
+            "underline": false,
+            "backgroundColor": "transparent",
+            "bold": true,
+            "italic": true
+        },
+        {
+            "tag": "*",
+            "color": "#98C379",
+            "strikethrough": false,
+            "underline": false,
+            "backgroundColor": "transparent",
+            "bold": false,
+            "italic": false
+        }
+    ],
+    "terminal.integrated.cursorStyle": "line",
+    "editor.multiCursorModifier": "ctrlCmd",
+    "editor.fontFamily": "Fira Code",
+    "editor.formatOnPaste": true,
+    "editor.cursorBlinking": "phase",
+    "window.zoomLevel": 1,
+    "editor.formatOnType": true,
+    "editor.cursorSmoothCaretAnimation": "on",
+    "editor.autoIndent": "advanced",
+    "rubyLsp.formatter": "auto",
+    "editor.unicodeHighlight.invisibleCharacters": false,
+    "editor.unicodeHighlight.ambiguousCharacters": false,
+    "svelte.enable-ts-plugin": true,
+    "[ruby]": {
+        "editor.defaultFormatter": "Shopify.ruby-lsp",
+        "editor.insertSpaces": true,
+        "files.trimTrailingWhitespace": true,
+        "files.insertFinalNewline": true,
+        "files.trimFinalNewlines": true,
+        "editor.rulers": [
+            120
+        ],
+        "editor.semanticHighlighting.enabled": true
+    },
+    "diffEditor.codeLens": true,
+    "gitlab.showProjectMergeRequests": false,
+    "merge-conflict.decorators.enabled": true,
+    "javascript.updateImportsOnFileMove.enabled": "always",
+    "typescript.updateImportsOnFileMove.enabled": "always",
+    "editor.renderWhitespace": "all",
+    "editor.lineNumbers": "relative",
+    "editor.fontLigatures": true,
+    "workbench.iconTheme": "bearded-icons",
+    "editor.fontSize": 14,
+    "redhat.telemetry.enabled": false,
+    "window.autoDetectColorScheme": false
+}

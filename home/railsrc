@@ -1,0 +1,4 @@
+--api # Use API mode
+--database=postgresql # Use the postgres database
+--skip-test # Skip the Minitest framework
+--skip-spring # Skip the Spring preloader

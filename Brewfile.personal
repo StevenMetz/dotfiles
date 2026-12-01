@@ -1,0 +1,18 @@
+# Personal apps. Skipped with --no-personal or --minimal.
+# Skip apps that are already installed, however they got there.
+app = lambda do |token, name|
+  cask token unless File.exist?("/Applications/#{name}.app")
+end
+
+app.call "brave-browser", "Brave Browser"
+app.call "discord", "Discord"
+app.call "firefox", "Firefox"
+app.call "google-chrome", "Google Chrome"
+app.call "obsidian", "Obsidian"
+app.call "rectangle", "Rectangle"
+app.call "runelite", "RuneLite"
+app.call "slack", "Slack"
+app.call "spotify", "Spotify"
+app.call "steam", "Steam"
+app.call "surfshark", "Surfshark"
+app.call "zoom", "zoom.us"

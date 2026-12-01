@@ -1,0 +1,25 @@
+# Developer apps and fonts.
+# Skip apps that are already installed, however they got there.
+app = lambda do |token, name|
+  cask token unless File.exist?("/Applications/#{name}.app")
+end
+
+app.call "1password", "1Password"
+app.call "android-studio", "Android Studio"
+app.call "antigravity", "Antigravity"
+app.call "cursor", "Cursor"
+app.call "docker-desktop", "Docker"
+app.call "ghostty", "Ghostty"
+app.call "httpie-desktop", "HTTPie"
+app.call "mysqlworkbench", "MySQLWorkbench"
+app.call "ollama-app", "Ollama"
+app.call "postgres-app", "Postgres"
+app.call "postico", "Postico 2"
+app.call "sublime-text", "Sublime Text"
+app.call "tower", "Tower"
+app.call "unity-hub", "Unity Hub"
+app.call "visual-studio-code", "Visual Studio Code"
+
+cask "claude-code"
+cask "font-fira-code"
+cask "font-jetbrains-mono"

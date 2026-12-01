@@ -1,0 +1,35 @@
+name: test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: brew install shellcheck gitleaks
+      - run: /bin/bash -n install.sh && shellcheck install.sh
+      - run: zsh -n zsh/zshrc zsh/zprofile zsh/aliases.zsh
+      - run: gitleaks detect --redact
+  install:
+    runs-on: macos-latest
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: First run
+        run: /bin/bash install.sh --minimal
+      - name: Second run changes nothing
+        run: |
+          before="$(ls ~/.dotfiles-backup 2>/dev/null | wc -l)"
+          /bin/bash install.sh --minimal
+          test "$before" = "$(ls ~/.dotfiles-backup 2>/dev/null | wc -l)"
+      - name: Check the resulting shell
+        run: |
+          cd ~
+          zsh -lic 'mise ls --missing; node -v; go version; ruby -v; python -V; java -version; rustc -V; yarn -v'
+          test -z "$(mise ls --missing 2>/dev/null)"

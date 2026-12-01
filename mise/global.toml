@@ -1,0 +1,9 @@
+[tools]
+go = "latest"
+java = "temurin-25"
+node = "lts"
+python = "latest"
+ruby = "latest"
+rust = "latest"
+usage = "latest"
+yarn = "1"
